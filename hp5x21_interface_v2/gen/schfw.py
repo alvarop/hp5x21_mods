@@ -5,7 +5,8 @@ Every connection is a short wire stub from the pin tip ending in a power symbol 
 GPIO <-> shifter channel assignment comes from plan.py (assign.json), derived from the board geometry.
 """
 import json, math, os, re, sys, uuid
-sys.path.insert(0, '/tmp/claude-1000/s/978306234737/scratchpad/gen')
+HERE = os.path.dirname(os.path.abspath(__file__ if '__file__' in dir() else sys.argv[0]))
+sys.path.insert(0, HERE)
 from symlib import get, pins, block
 
 PROJECT = 'hp5x21_interface_v2'
@@ -26,7 +27,7 @@ KL = '/usr/share/kicad/symbols/'
 LIBFILES = {
     'quesadillon': '/home/alvaro/code/kicad6/symbols/quesadillon.kicad_sym',
     'samacsys': '/home/alvaro/code/kicad6/symbols/samacsys.kicad_sym',
-    'easyeda': '/tmp/claude-1000/s/978306234737/scratchpad/easyeda_up.kicad_sym',   # kicad-cli sym upgrade of kicad6 easyeda lib
+    'easyeda': os.path.join(HERE, 'easyeda_up.kicad_sym'),   # kicad-cli sym upgrade of kicad6 easyeda lib
 }
 NOPOS = {'J2', 'J3', 'J4', 'JP1', 'U5', 'TP1', 'TP2', 'TP3', 'TP4', 'TP5'}   # hand-soldered: 36-pin THT connector, RM2 (reflow by hand)
 

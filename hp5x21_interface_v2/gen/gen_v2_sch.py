@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import sys
-exec(open('/tmp/claude-1000/s/978306234737/scratchpad/gen2/schfw.py').read())
-A = json.load(open('/tmp/claude-1000/s/978306234737/scratchpad/gen2/assign.json'))
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(HERE, 'schfw.py')).read())
+A = json.load(open(os.path.join(HERE, 'assign.json')))
 
 R0402 = 'Resistor_SMD:R_0402_1005Metric'
 C0402 = 'Capacitor_SMD:C_0402_1005Metric'
@@ -154,10 +156,13 @@ for ch, g in A['ch2gpio'].items():
     gpio_net[g] = sig_of_ch[(ic, int(k))] + '_3V'
 gpio_net[A['oe_gpio']] = '~{OE}'
 gpio_net[2] = 'A4_EN'
-gpio_net[23] = 'WL_ON'      # Pico W / Pico 2 W radio pins
-gpio_net[24] = 'WL_DATA'
-gpio_net[25] = 'WL_CS'
-gpio_net[29] = 'WL_CLK'
+# GPIO order follows the copper: IC1 <- GPIO4-11 and IC2 <- GPIO12-19 (top row), IC3 <- GPIO20-27 (top-left corner
+# + upper left column), all in pin order so each bus runs without crossings. The radio sits below them on the
+# left column (GPIO28-31, ordered to match the RM2 pads); firmware sets the CYW43 pins (not the Pico W defaults).
+gpio_net[28] = 'WL_ON'
+gpio_net[29] = 'WL_CS'
+gpio_net[30] = 'WL_DATA'
+gpio_net[31] = 'WL_CLK'
 gpio_net[32] = 'LED'
 gpio_net[42] = 'VBUS_SNS'
 gpio_net[43] = 'A4_SNS'
@@ -231,7 +236,7 @@ place('Connector:Conn_ARM_SWD_TagConnect_TC2030-NL', 'J3', 'SWD TC2030-NL', 35.5
 # Radio Module 2                                                              (bottom left)
 # =============================================================================================
 text('Radio Module 2 (hand-placed, not JLC)', 25.4, 195.58, 2, True)
-text('Pico W pins: GPIO23 WL_ON, 24 DATA, 25 CS, 29 CLK', 25.4, 200.66)
+text('Radio pins (not the Pico W defaults): GPIO28 WL_ON, 29 CS, 30 DATA, 31 CLK', 25.4, 200.66)
 place('quesadillon:RMC20452T', 'U5', 'RMC20452T', 73.66, 238.76, 0, refpos=(73.66, 215.9), valpos=(73.66, 218.44), just=None,
       nets={'1': ('GND', 15.24), '4': ('GND', 15.24), '7': ('GND', 15.24), '11': ('GND', 10.16), '15': ('GND', 7.62), '21': ('GND', 7.62), '2': None, '19': None, '20': None,
             '3': 'WL_CLK', '5': 'WL_DATA', '6': 'WL_DO', '10': 'WL_IRQ', '9': 'WL_CS', '12': 'WL_ON', '13': '~',
