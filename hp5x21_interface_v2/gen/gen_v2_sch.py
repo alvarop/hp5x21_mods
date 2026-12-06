@@ -71,15 +71,14 @@ place('Device:D_Schottky_Small', 'D5', 'B5819W', 132.08, 53.34, 180, nets={'2': 
 place('Device:D_Schottky_Small', 'D6', 'B5819W', 132.08, 43.18, 180, nets={'2': ('+5V_A4', 5.08), '1': '~'}, refpos=(130.81, 40.64), valpos=(130.81, 45.72), just='right',
       fields={'Footprint': 'Diode_SMD:D_SOD-123', 'Description': 'LDO OR-ing: 5V from A4J1 (counter mode, or our own A4 rail)', **PSCH})
 C('C5', '10uF', 160.02, 68.58, '~', 'GND', 'LDO output', P10U, fp=C0805)
-C('C19', '10uF', 170.18, 68.58, '~', 'GND', '+3V3 bulk', P10U, fp=C0805)
 # VIN node: D5/D6 cathodes and C1 wired to U2 pin 3, +5V_LDO named at the left end
 route(('D6', '1'), ('D5', '1'), (134.62, 63.5)); junction(*PIN[('D5', '1')])
 route(('U2', '3'), (134.62, 63.5), (127.0, 63.5), (121.92, 63.5)); junction(134.62, 63.5); junction(127.0, 63.5)
 route((127.0, 63.5), ('C1', '1')); label('+5V_LDO', 121.92, 63.5, 180)
 route(('F1', '2'), (111.76, 60.96), ('C30', '1')); power_sym('+5V', 111.76, 60.96); junction(111.76, 60.96)
-# VOUT node: C5, C19 wired to U2 pin 2
+# VOUT node: C5 wired to U2 pin 2 (C19, the RPi minimal design's second 10uF here, sits at the RM2 instead)
 route(('U2', '2'), (160.02, 63.5), (170.18, 63.5)); junction(160.02, 63.5)
-route((160.02, 63.5), ('C5', '1')); route((170.18, 63.5), ('C19', '1')); power_sym('+3V3', 170.18, 63.5)
+route((160.02, 63.5), ('C5', '1')); power_sym('+3V3', 170.18, 63.5)
 
 text('A4 supply: firmware-switched, ~4ms soft start', 25.4, 96.52, 2, True)
 place('easyeda:TPS22965DSGR', 'U3', 'TPS22965DSGR', 60.96, 119.38, 0, refpos=(60.96, 106.68), valpos=(60.96, 109.22), just=None,
@@ -250,6 +249,7 @@ R('R31', '10k', 121.92, 228.6, 'WL_IRQ', 'WL_DATA', 'gSPI host-wake -> shared da
 C('C40', '10uF', 111.76, 254.0, '+3V3', 'GND', 'RM2 VIN bulk', P10U, fp=C0805)
 C('C41', '100nF', 121.92, 254.0, '+3V3', 'GND', 'RM2 VIN', P100N)
 C('C42', '100nF', 132.08, 254.0, '+3V3', 'GND', 'RM2 VDDIO', P100N)
+C('C19', '10uF', 142.24, 254.0, '+3V3', 'GND', 'RM2 VIN bulk, second 10uF (radio TX current steps); next to C40', P10U, fp=C0805)
 R('R32', '1k', 30.48, 254.0, 'LED', '~', 'Status LED on GPIO1 (works without the radio module)', P1K)
 place('Device:LED_Small', 'D2', 'Red', 30.48, 264.16, 90, nets={'2': '~', '1': 'GND'}, refpos=(34.29, 262.89), valpos=(34.29, 265.43),
       fields={'Footprint': 'LED_SMD:LED_0603_1608Metric', 'Description': 'Status LED', **lcsc('C2286', 'KT-0603R', 'Hubei KENTO')})
