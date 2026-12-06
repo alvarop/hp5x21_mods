@@ -160,7 +160,7 @@
 		(path "/fc4dd1df-2117-499a-a5af-9e728940959e")
 		(sheetname "Root")
 		(sheetfile "hp5x21_interface_v2.kicad_sch")
-		(attr through_hole exclude_from_pos_files exclude_from_bom)
+		(attr through_hole exclude_from_pos_files exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 3.92)
@@ -10881,7 +10881,7 @@
 		(path "/2b7a6315-ee8a-46d1-bc3d-8126aaabf0b7")
 		(sheetname "Root")
 		(sheetfile "hp5x21_interface_v2.kicad_sch")
-		(attr smd exclude_from_pos_files)
+		(attr smd exclude_from_pos_files dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts

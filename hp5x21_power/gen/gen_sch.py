@@ -67,7 +67,7 @@ def symbol(lib_id, ref, value, x, y, rot=0, fields=None, power=False, in_bom=Tru
     rx, ry = (x, y - 3.81) if not power else (x, y + 5.08)
     o = (f'\t(symbol\n\t\t(lib_id "{lib_id}")\n\t\t(at {x} {y} {rot})\n\t\t(unit 1)\n\t\t(body_style 1)\n'
          f'\t\t(exclude_from_sim no)\n\t\t(in_bom {"yes" if in_bom and not power else "no"})\n\t\t(on_board {"no" if power else "yes"})\n'
-         f'\t\t(in_pos_files {"no" if power else "yes"})\n\t\t(dnp no)\n\t\t(fields_autoplaced yes)\n\t\t(uuid "{U()}")\n')
+         f'\t\t(in_pos_files {"no" if power else "yes"})\n\t\t(dnp {"yes" if ref in DNP else "no"})\n\t\t(fields_autoplaced yes)\n\t\t(uuid "{U()}")\n')
     fa = 90 if rot in (90, 270) else 0       # field angle relative to symbol: keeps text horizontal
     if power:
         refpos = refpos or (x, y + 3.81)
@@ -111,6 +111,7 @@ def power_sym(net, x, y, outward):
     vx, vy = step(x, y, outward, 3.81)
     symbol(lib_id, f'#PWR{pwr_n[0]:02d}', net, x, y, rot, power=True, refpos=(vx, vy), valpos=(vx, vy))
 
+DNP = {'J3'}   # backup 5V header: fitted only if the card traces can't carry the boost current
 PIN = {}
 def place(lib_id, ref, value, x, y, rot=0, nets=None, fields=None, stub=2.54, refpos=None, valpos=None, just='left', in_bom=True):
     """nets: {pin_number: net_name, None (no-connect) or '~' (wired by link())}"""

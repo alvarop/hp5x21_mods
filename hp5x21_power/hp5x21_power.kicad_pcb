@@ -603,7 +603,7 @@
 		(path "/c18c5795-f6e2-4299-950e-e995e803348d")
 		(sheetname "Root")
 		(sheetfile "hp5x21_power.kicad_sch")
-		(attr through_hole exclude_from_pos_files exclude_from_bom)
+		(attr through_hole exclude_from_pos_files exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 3.92)
@@ -2264,7 +2264,7 @@
 		)
 	)
 	(gr_text "170V!"
-		(at 140.5 124.5 0)
+		(at 145.8 115.25 0)
 		(layer "F.SilkS")
 		(uuid "df59816b-dff8-4315-9669-7d8e0ae00444")
 		(effects

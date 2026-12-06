@@ -30,6 +30,7 @@ LIBFILES = {
     'easyeda': os.path.join(HERE, 'easyeda_up.kicad_sym'),   # kicad-cli sym upgrade of kicad6 easyeda lib
 }
 NOPOS = {'J2', 'J3', 'J4', 'JP1', 'U5', 'TP1', 'TP2', 'TP3', 'TP4', 'TP5'}   # hand-soldered: 36-pin THT connector, RM2 (reflow by hand)
+DNP = {'U5', 'J4'}   # not stuffed by JLC: RM2 (Digi-Key, reflow by hand), backup 5V header (only if needed)
 
 # ---- library symbols ------------------------------------------------------
 def flat(path, name):
@@ -101,7 +102,7 @@ def symbol(lib_id, ref, value, x, y, rot=0, fields=None, power=False, in_bom=Tru
     rx, ry = (x, y - 3.81) if not power else (x, y + 5.08)
     o = (f'\t(symbol\n\t\t(lib_id "{lib_id}")\n\t\t(at {x} {y} {rot})\n\t\t(unit 1)\n\t\t(body_style 1)\n'
          f'\t\t(exclude_from_sim no)\n\t\t(in_bom {"yes" if in_bom and not power else "no"})\n\t\t(on_board {"no" if power else "yes"})\n'
-         f'\t\t(in_pos_files {"no" if power or ref in NOPOS else "yes"})\n\t\t(dnp no)\n\t\t(fields_autoplaced yes)\n\t\t(uuid "{KEEP.get(RENAME.get(ref, ref)) or U()}")\n')
+         f'\t\t(in_pos_files {"no" if power or ref in NOPOS else "yes"})\n\t\t(dnp {"yes" if ref in DNP else "no"})\n\t\t(fields_autoplaced yes)\n\t\t(uuid "{KEEP.get(RENAME.get(ref, ref)) or U()}")\n')
     fa = 90 if rot in (90, 270) else 0       # field angle relative to symbol: keeps text horizontal
     if power:
         refpos = refpos or (x, y + 3.81)
