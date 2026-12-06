@@ -163,7 +163,7 @@ gpio_net[28] = 'WL_ON'
 gpio_net[29] = 'WL_CS'
 gpio_net[30] = 'WL_DATA'
 gpio_net[31] = 'WL_CLK'
-gpio_net[32] = 'LED'
+gpio_net[1] = 'LED'        # right column, next to ~OE / A4_EN: the LED is top right
 gpio_net[42] = 'VBUS_SNS'
 gpio_net[43] = 'A4_SNS'
 u1 = {str(GP[g]): n for g, n in gpio_net.items()}
@@ -250,7 +250,7 @@ R('R31', '10k', 121.92, 228.6, 'WL_IRQ', 'WL_DATA', 'gSPI host-wake -> shared da
 C('C40', '10uF', 111.76, 254.0, '+3V3', 'GND', 'RM2 VIN bulk', P10U, fp=C0805)
 C('C41', '100nF', 121.92, 254.0, '+3V3', 'GND', 'RM2 VIN', P100N)
 C('C42', '100nF', 132.08, 254.0, '+3V3', 'GND', 'RM2 VDDIO', P100N)
-R('R32', '1k', 30.48, 254.0, 'LED', '~', 'Status LED on GPIO32 (works without the radio module)', P1K)
+R('R32', '1k', 30.48, 254.0, 'LED', '~', 'Status LED on GPIO1 (works without the radio module)', P1K)
 place('Device:LED_Small', 'D2', 'Red', 30.48, 264.16, 90, nets={'2': '~', '1': 'GND'}, refpos=(34.29, 262.89), valpos=(34.29, 265.43),
       fields={'Footprint': 'LED_SMD:LED_0603_1608Metric', 'Description': 'Status LED', **lcsc('C2286', 'KT-0603R', 'Hubei KENTO')})
 pair('R32', ('D2', '2'), 'LED_A', 30.48)
