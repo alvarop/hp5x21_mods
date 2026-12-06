@@ -76,7 +76,7 @@ route(('D6', '1'), ('D5', '1'), (134.62, 63.5)); junction(*PIN[('D5', '1')])
 route(('U2', '3'), (134.62, 63.5), (127.0, 63.5), (121.92, 63.5)); junction(134.62, 63.5); junction(127.0, 63.5)
 route((127.0, 63.5), ('C1', '1')); label('+5V_LDO', 121.92, 63.5, 180)
 route(('F1', '2'), (111.76, 60.96), ('C30', '1')); power_sym('+5V', 111.76, 60.96); junction(111.76, 60.96)
-# VOUT node: C5 wired to U2 pin 2 (C19, the RPi minimal design's second 10uF here, sits at the RM2 instead)
+# VOUT node: C5 wired to U2 pin 2 (the RPi minimal design's second 10uF here, C19, is dropped: C40 sits at the RM2)
 route(('U2', '2'), (160.02, 63.5), (170.18, 63.5)); junction(160.02, 63.5)
 route((160.02, 63.5), ('C5', '1')); power_sym('+3V3', 170.18, 63.5)
 
@@ -249,7 +249,6 @@ R('R31', '10k', 121.92, 228.6, 'WL_IRQ', 'WL_DATA', 'gSPI host-wake -> shared da
 C('C40', '10uF', 111.76, 254.0, '+3V3', 'GND', 'RM2 VIN bulk', P10U, fp=C0805)
 C('C41', '100nF', 121.92, 254.0, '+3V3', 'GND', 'RM2 VIN', P100N)
 C('C42', '100nF', 132.08, 254.0, '+3V3', 'GND', 'RM2 VDDIO', P100N)
-C('C19', '10uF', 142.24, 254.0, '+3V3', 'GND', 'RM2 VIN bulk, second 10uF (radio TX current steps); next to C40', P10U, fp=C0805)
 R('R32', '1k', 30.48, 254.0, 'LED', '~', 'Status LED on GPIO1 (works without the radio module)', P1K)
 place('Device:LED_Small', 'D2', 'Red', 30.48, 264.16, 90, nets={'2': '~', '1': 'GND'}, refpos=(34.29, 262.89), valpos=(34.29, 265.43),
       fields={'Footprint': 'LED_SMD:LED_0603_1608Metric', 'Description': 'Status LED', **lcsc('C2286', 'KT-0603R', 'Hubei KENTO')})
