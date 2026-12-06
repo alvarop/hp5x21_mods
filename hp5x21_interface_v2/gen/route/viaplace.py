@@ -38,9 +38,13 @@ def via_ok(b, net, x, y, d=0.45, drill=0.25, why=False):
                 return f'via {t.GetNetname()}' if why else False
         elif t.GetNetname() != net and t.GetEffectiveShape().Collide(c, M(CLR)):
             return f'track {t.GetNetname()} {t.GetLayerName()}' if why else False
+    for fp in b.Footprints():                     # footprint keep-outs (RM2 antenna, Tag-Connect)
+        for z in fp.Zones():
+            if z.GetIsRuleArea() and z.GetDoNotAllowVias() and z.Outline().Collide(P, M(r)):
+                return f'keepout {fp.GetReference()}' if why else False
     for z in b.Zones():
         if z.GetIsRuleArea():
-            if z.GetDoNotAllowVias() and z.Outline().Contains(P):
+            if z.GetDoNotAllowVias() and z.Outline().Collide(P, M(r)):
                 return 'keepout' if why else False
         elif z.GetNetname() != net and z.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu) and z.Outline().Collide(P, M(r + CLR)):
             return f'zone {z.GetNetname()}' if why else False
@@ -63,8 +67,15 @@ def place_near_pad(B, ref, num, prefer, d=0.45, drill=0.25, gap=0.1, stub=0.2, e
     for k in prefer:
         dx, dy = vec[k]
         for push in (0, 0.15, 0.3):
-            ox = (hw + gap + r + push) * dx
-            oy = (hh + gap + r + push) * dy
+            if dx and dy:          # diagonal: equal offsets so the stub is exactly 45 deg
+                o = min(hw, hh)
+                while math.hypot(max(o - hw, 0), max(o - hh, 0)) < gap + r:
+                    o += 0.01
+                o += push
+                ox, oy = o * dx, o * dy
+            else:
+                ox = (hw + gap + r + push) * dx
+                oy = (hh + gap + r + push) * dy
             cands.append((round(px + ox, 3), round(py + oy, 3)))
     cands += list(extra)
     for x, y in cands:
