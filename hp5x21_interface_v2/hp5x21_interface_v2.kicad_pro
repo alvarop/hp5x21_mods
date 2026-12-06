@@ -620,14 +620,6 @@
       {
         "netclass": "Power",
         "pattern": "/+5V_LDO"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "+1V1"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/VREG_LX"
       }
     ]
   },
