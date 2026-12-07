@@ -1285,7 +1285,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC1206FR-07470KL"
+		(property "MPN" "RMCF1206FT470K"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -1298,7 +1298,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Stackpole Electronics"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -1441,7 +1441,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Bulk at module input: the boost pulls pulsed current at the end of the A4 card traces (25V X5R)"
+		(property "Description" "Bulk at module input: the boost pulls pulsed current at the end of the A4 card traces (10V X5R)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -1466,7 +1466,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL21A226MAQNNNE"
+		(property "MPN" "CL21A226MPQNNNE"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -1622,7 +1622,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Bulk at module input (25V X5R)"
+		(property "Description" "Bulk at module input (10V X5R)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -1647,7 +1647,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL21A226MAQNNNE"
+		(property "MPN" "CL21A226MPQNNNE"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -2009,7 +2009,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC1206FR-07470KL"
+		(property "MPN" "RMCF1206FT470K"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -2022,7 +2022,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Stackpole Electronics"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)

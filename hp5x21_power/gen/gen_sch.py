@@ -169,11 +169,11 @@ def mpn(m, mfr):
 
 # 5V reservoir at the module input -------------------------------------------------
 place('Device:C_Small', 'C1', '22uF', 127.0, 96.52, 0, nets={'1': '+5V', '2': 'GND'},
-      fields={'Footprint': C0805, 'Description': 'Bulk at module input: the boost pulls pulsed current at the end of the A4 card traces (25V X5R)',
-              **mpn('CL21A226MAQNNNE', 'Samsung Electro-Mechanics')})
+      fields={'Footprint': C0805, 'Description': 'Bulk at module input: the boost pulls pulsed current at the end of the A4 card traces (10V X5R)',
+              **mpn('CL21A226MPQNNNE', 'Samsung Electro-Mechanics')})
 place('Device:C_Small', 'C2', '22uF', 137.16, 96.52, 0, nets={'1': '+5V', '2': 'GND'},
-      fields={'Footprint': C0805, 'Description': 'Bulk at module input (25V X5R)',
-              **mpn('CL21A226MAQNNNE', 'Samsung Electro-Mechanics')})
+      fields={'Footprint': C0805, 'Description': 'Bulk at module input (10V X5R)',
+              **mpn('CL21A226MPQNNNE', 'Samsung Electro-Mechanics')})
 place('Device:C_Small', 'C3', '100nF', 147.32, 96.52, 0, nets={'1': '+5V', '2': 'GND'},
       fields={'Footprint': C0805, 'Description': 'HF decoupling at module input (50V X7R)',
               **mpn('CL21B104KBCNNNC', 'Samsung Electro-Mechanics')})
@@ -187,10 +187,10 @@ place('quesadillon:NCH8200HV', 'U1', 'NCH8200HV', 182.88, 88.9, 0, refpos=(182.8
               'MPN': 'NCH8200HV', 'Manufacturer': 'Omnixie'})
 place('Device:R_Small', 'R4', '470k', 208.28, 91.44, 0, nets={'1': 'HV', '2': '~'},
       fields={'Footprint': R1206, 'Description': 'HV bleeder (1206, 200V working), 2x470k = 0.18mA, 31mW',
-              **mpn('RC1206FR-07470KL', 'YAGEO')})
+              **mpn('RMCF1206FT470K', 'Stackpole Electronics')})
 place('Device:R_Small', 'R5', '470k', 208.28, 101.6, 0, nets={'1': '~', '2': 'GND'},
       fields={'Footprint': R1206, 'Description': 'HV bleeder, second half',
-              **mpn('RC1206FR-07470KL', 'YAGEO')})
+              **mpn('RMCF1206FT470K', 'Stackpole Electronics')})
 
 # A4 connector ------------------------------------------------------------------
 J2 = {'B': '+5V', 'E': ('GND', 7.62), '6': 'HV'}
