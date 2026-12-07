@@ -775,7 +775,7 @@
 		(descr "EDAC 305 series card edge receptacle, 12 contacts (6 per side), 0.156in (3.96mm) pitch, 0.140in (3.56mm) row spacing, dual-row PC tail (code 520), 0.128in mounting holes (option 02). https://files.edac.net/edac/content/series/og/English/EDAC%20305%20315%20355%20Series%20Card%20Edge%20Connectors%20English%20Ordering%20Guide.pdf")
 		(tags "card edge connector EDAC 305 0.156 dual readout")
 		(property "Reference" "J2"
-			(at 0 -6.6 0)
+			(at -17.35 -3.8 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d1263f01-8b40-497e-9c68-32e833a10fa1")
@@ -2207,17 +2207,6 @@
 		(layer "Edge.Cuts")
 		(uuid "bf7ea7ed-0c14-41b3-9b4a-e29ee85c1f15")
 	)
-	(gr_text "v1.1  2026-12"
-		(at 110 126.5 0)
-		(layer "F.SilkS")
-		(uuid "e50f5848-4116-4ab6-b1fa-3b98b2325e04")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
 	(gr_text "GND"
 		(at 111.46 117.5 0)
 		(layer "F.SilkS")
@@ -2249,6 +2238,18 @@
 				(size 0.8 0.8)
 				(thickness 0.12)
 			)
+		)
+	)
+	(gr_text "v1.1\nalvarop.com"
+		(at 117 126.55 0)
+		(layer "F.SilkS")
+		(uuid "e50f5848-4116-4ab6-b1fa-3b98b2325e04")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify right)
 		)
 	)
 	(gr_text "HP5x21 POWER"
@@ -2497,6 +2498,7 @@
 	)
 	(zone
 		(net "GND")
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "931d65df-fd8f-4be3-bfb2-f5aa4cbcf8e5")
 		(hatch edge 0.5)
@@ -2885,6 +2887,7 @@
 	)
 	(zone
 		(net "GND")
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "412953c7-be63-49bc-a448-0685deb12960")
 		(hatch edge 0.5)
