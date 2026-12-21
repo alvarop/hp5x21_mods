@@ -78,19 +78,21 @@ for r, dy in (('C2', -4.6), ('C1', -2.3), ('C3', 0)):
     ref_at(r, 142.0, UY + dy)
 ref_at('R4', 144.4, 115.45); ref_at('R5', 144.4, 121.15); ref_at('U1', 137.2, 120.0); ref_at('TP3', 146.4, 117.4)
 
-# ---- silk ----
+# ---- silk: top is now empty below J2, so the title goes in the middle; HV warning at the only top HV point ----
+C, L = pcbnew.GR_TEXT_H_ALIGN_CENTER, pcbnew.GR_TEXT_H_ALIGN_LEFT
 for d in list(b.GetDrawings()):
-    if not isinstance(d, pcbnew.PCB_TEXT): continue
-    t = d.GetText()
-    if t == 'HP5x21 POWER': d.SetPosition(V(112.8, 124.5))
-    elif t == 'HV': d.SetPosition(V(146.4, 116.0))
-    elif t == '170V!':
-        d.SetPosition(V(143.5, 120.5))
-        n = pcbnew.PCB_TEXT(b); n.SetText(t); n.SetLayer(pcbnew.B_SilkS); n.SetMirrored(True)
-        n.SetTextSize(d.GetTextSize()); n.SetTextThickness(d.GetTextThickness()); n.SetBold(True)
-        n.SetPosition(V(146.6, 125.8)); b.Add(n)
-    elif t.startswith('v1.1'): d.SetText(t.replace('v1.1', 'v1.2')); d.SetPosition(V(119.8, 126.55))
-    elif t.startswith('A4 XA4'): d.SetPosition(V(127.0, 102.3))
+    if isinstance(d, pcbnew.PCB_TEXT) and d.GetText() not in ('GND', '+5V'):
+        b.Delete(d)
+F['TP3'].Reference().SetVisible(False)
+def text(t, x, y, size=0.8, bottom=False, bold=False):
+    n = pcbnew.PCB_TEXT(b); n.SetText(t); n.SetLayer(pcbnew.B_SilkS if bottom else pcbnew.F_SilkS)
+    n.SetMirrored(bottom); n.SetTextSize(V(size, size)); n.SetTextThickness(MM(0.2 if bold else 0.12)); n.SetBold(bold)
+    n.SetHorizJustify(C); n.SetPosition(V(x, y)); b.Add(n)
+text('HP5x21 POWER', 127.0, 125.0, 1.5, bold=True)
+text('v1.2  2026-12  alvarop.com', 127.0, 127.6)
+text('170V!', 146.0, 117.0, 1.2, bold=True)
+text('170V!', 146.6, 126.0, 1.2, bottom=True, bold=True)
+text('B=+5V  E=GND  6=170V', 127.0, 102.3, bottom=True)
 
 # ---- pours: follow the outline; no bottom copper under the module's HV half ----
 def rect(z, x1, y1, x2, y2):
