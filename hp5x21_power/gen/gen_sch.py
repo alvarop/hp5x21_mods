@@ -181,7 +181,7 @@ place('Device:C_Small', 'C3', '100nF', 147.32, 96.52, 0, nets={'1': '+5V', '2': 
 # HV module -------------------------------------------------------------------
 place('quesadillon:NCH8200HV', 'U1', 'NCH8200HV', 182.88, 88.9, 0, refpos=(182.88, 81.28), valpos=(182.88, 96.52), just=None,
       nets={'1': '+5V', '2': 'GND', '3': 'HV', '4': 'GND'},
-      fields={'Footprint': 'alvarop:Omnixie_NCH8200HV',
+      fields={'Footprint': 'alvarop:Omnixie_NCH8200HV_SMD',
               'Datasheet': 'https://media-cdn.elecrow.com/media/qb/tmp/common/file/2023/09/NCH8200HV_Datasheet_EN_v2.1.0.3_a8167951c1351173ce922150fd08f003.pdf',
               'Description': 'Omnixie 170V boost module, hand-soldered (or 1x2 sockets). Pinout inferred from 3D model: verify GND-GND continuity',
               'MPN': 'NCH8200HV', 'Manufacturer': 'Omnixie'})
@@ -230,7 +230,7 @@ text('NCH8200HV pinout (VIN/GND left, VOUT/GND right) inferred from Omnixie 3D m
 # ---- assemble -------------------------------------------------------------------
 hdr = (f'(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n'
        f'\t(uuid "{SCH_UUID}")\n\t(paper "A4")\n\t(title_block\n\t\t(title "HP 5x21 Power (NCH8200HV)")\n'
-       f'\t\t(date "2026-12-06")\n\t\t(rev "1.1")\n\t\t(company "alvarop.com")\n\t)\n\t(lib_symbols\n')
+       f'\t\t(date "2026-12-21")\n\t\t(rev "1.2")\n\t\t(company "alvarop.com")\n\t)\n\t(lib_symbols\n')
 libs = ''.join('\t\t' + b.replace('\n', '\n\t') + '\n' for b in LIBS.values())
 doc = hdr + libs + '\t)\n' + ''.join(items) + '\t(sheet_instances\n\t\t(path "/"\n\t\t\t(page "1")\n\t\t)\n\t)\n\t(embedded_fonts no)\n)\n'
 open(OUT, 'w').write(doc)

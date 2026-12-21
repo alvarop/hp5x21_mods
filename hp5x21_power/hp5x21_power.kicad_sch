@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "HP 5x21 Power (NCH8200HV)")
-		(date "2026-12-06")
-		(rev "1.1")
+		(date "2026-12-21")
+		(rev "1.2")
 		(company "alvarop.com")
 	)
 	(lib_symbols
@@ -2265,7 +2265,7 @@
 				)
 			)
 		)
-		(property "Footprint" "alvarop:Omnixie_NCH8200HV"
+		(property "Footprint" "alvarop:Omnixie_NCH8200HV_SMD"
 			(at 182.88 88.9 0)
 			(hide yes)
 			(show_name no)
