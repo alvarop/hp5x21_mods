@@ -2259,7 +2259,7 @@
 		)
 	)
 	(gr_text "v${REVISION}"
-		(at 139 127 0)
+		(at 138 127 0)
 		(layer "F.SilkS")
 		(uuid "ae568ad4-ef2f-4538-8e55-7c928fdab03f")
 		(effects
