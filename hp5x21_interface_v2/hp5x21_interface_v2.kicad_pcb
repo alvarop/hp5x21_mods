@@ -1746,51 +1746,12 @@
 				)
 			)
 		)
-		(property "part_uid" "RP-01G8X7-GS352B"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6b9d28db-ee60-4781-8029-09b3154c26af")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "status" "OK"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "672963c3-be84-407d-a25d-c45cf200664a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer" "Abracon"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7f4fe43a-a4bf-409f-8274-a8cc7ebe4239")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer_pn" "ABM8-272-T3"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "eed4d2f3-77f1-4b2c-b17b-b259d6f2ec00")
 			(effects
 				(font
 					(size 1 1)
@@ -1817,19 +1778,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c5af8dea-fff9-4358-a54e-459b6cf76a0d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_pn" "C20625731"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d1ff704c-0f79-40a4-9a27-31e573b2848d")
 			(effects
 				(font
 					(size 1 1)
@@ -2939,51 +2887,12 @@
 				)
 			)
 		)
-		(property "part_uid" "RP-01HA9H-ABBLJN"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b349e369-158e-4936-9c41-1a8f2187a8cf")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "status" "OK"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a192301d-9fbc-4647-82f4-65fdb4abded1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer" "Raspberry Pi"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "82e89038-eaf7-474e-ac13-ec186d6b621e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer_pn" "RP2350B"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "86f42e93-4289-485f-be6f-bec1945b0978")
 			(effects
 				(font
 					(size 1 1)
@@ -3010,19 +2919,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d58b99f4-9dd0-494b-a3f6-11d1cff71800")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_pn" "C42415655"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ccac2144-7008-468b-b388-33f9cea1cbdc")
 			(effects
 				(font
 					(size 1 1)
@@ -5186,51 +5082,12 @@
 				)
 			)
 		)
-		(property "part_uid" "RP-019A1P-0C2GHY"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ac97cd27-63cf-4398-ab86-c0b00515d031")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "status" "OK"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fcde9b88-39b7-4e5a-9173-5ecef2f662a1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer" "Murata"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "def5ea79-9e98-460f-979c-cec40ad4ab5d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer_pn" "GRM155R60J475ME47D"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9de5e252-ea3a-4da3-a6a6-d4297d009c50")
 			(effects
 				(font
 					(size 1 1)
@@ -5257,19 +5114,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6c2322f4-8af8-4efb-a59e-32f4c6b26715")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_pn" "C82453"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "14a1899d-a527-4850-876e-3cf73cdbd393")
 			(effects
 				(font
 					(size 1 1)
@@ -7797,51 +7641,12 @@
 				)
 			)
 		)
-		(property "part_uid" "RP-019A1P-0C2GHY"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "963ad7be-53c6-43f2-9f9c-4a1f86de205d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "status" "OK"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f2359ead-a9df-400c-a9cd-c4a785d19a7e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer" "Murata"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0d08f5cc-0c94-407e-aa1c-400c4ad34a65")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer_pn" "GRM155R60J475ME47D"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "faa0970a-844b-4b79-844e-7d0beb063faf")
 			(effects
 				(font
 					(size 1 1)
@@ -7868,19 +7673,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ba1a09dd-6475-455e-b2e3-692afdcd463c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_pn" "C82453"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2b4dfd03-ee71-46df-963a-f632081f5dd5")
 			(effects
 				(font
 					(size 1 1)
@@ -8764,51 +8556,12 @@
 				)
 			)
 		)
-		(property "part_uid" "RP-01GY5D-2VC7WP"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2144952e-0b39-4d25-8513-035edc699d47")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "status" "OK"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "746f3330-9c28-440b-a679-24980e55cc49")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer" "Abracon"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1ba89f9b-533a-4d09-a3a1-7daadc9d50c2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manufacturer_pn" "AOTA-B201610S3R3-101-T"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "665e698d-6a6c-4a4a-bb95-7d3f957c706e")
 			(effects
 				(font
 					(size 1 1)
@@ -8835,19 +8588,6 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "35551fb9-9169-4a75-9e1c-685de2edcd96")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_pn" "C42411119"
-			(at 0 0 270)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "61558af4-56a7-4ce6-97be-5e5e17ce7419")
 			(effects
 				(font
 					(size 1 1)
