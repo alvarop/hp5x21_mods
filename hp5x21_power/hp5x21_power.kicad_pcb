@@ -7,6 +7,12 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "HP5x21 Power")
+		(date "2026-12-21")
+		(rev "1.2")
+		(company "alvarop.com")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
@@ -2229,17 +2235,6 @@
 			)
 		)
 	)
-	(gr_text "v1.2  2026-12  alvarop.com"
-		(at 127 127.6 0)
-		(layer "F.SilkS")
-		(uuid "ae568ad4-ef2f-4538-8e55-7c928fdab03f")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
 	(gr_text "170V!"
 		(at 146 117 0)
 		(layer "F.SilkS")
@@ -2252,15 +2247,36 @@
 			)
 		)
 	)
+	(gr_text "alvarop.com"
+		(at 127 129 0)
+		(layer "F.SilkS")
+		(uuid "dca7863e-ee56-44da-984d-2332d17b229e")
+		(effects
+			(font
+				(size 1.25 1.25)
+				(thickness 0.178571)
+			)
+		)
+	)
+	(gr_text "v${REVISION}"
+		(at 139 127 0)
+		(layer "F.SilkS")
+		(uuid "ae568ad4-ef2f-4538-8e55-7c928fdab03f")
+		(effects
+			(font
+				(size 1.25 1.25)
+				(thickness 0.178571)
+			)
+		)
+	)
 	(gr_text "HP5x21 POWER"
 		(at 127 125 0)
 		(layer "F.SilkS")
 		(uuid "e8df0a94-47d8-49b1-aa8d-d1d9cd71fd9f")
 		(effects
 			(font
-				(size 1.5 1.5)
-				(thickness 0.3)
-				(bold yes)
+				(size 2 2)
+				(thickness 0.285714)
 			)
 		)
 	)
@@ -2277,7 +2293,7 @@
 		)
 	)
 	(gr_text "170V!"
-		(at 146.6 126 0)
+		(at 147 117 0)
 		(layer "B.SilkS")
 		(uuid "e885d121-f8f3-476d-8148-6e6152c9b363")
 		(effects
