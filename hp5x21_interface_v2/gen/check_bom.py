@@ -19,13 +19,20 @@ sch = {}
 for blk in re.split(r'\n\t\(symbol\n', open(board[:-3] + 'sch').read())[1:]:
     p = dict(re.findall(r'\n\t\t\(property "([^"]*)" "([^"]*)"', blk))
     if 'Reference' in p and not p['Reference'].startswith('#'):
+        p['_uuid'] = re.search(r'\n\t\t\(uuid "([^"]+)"', blk).group(1)
         p['_skip'] = bool(re.search(r'\n\t\t\((dnp yes|in_bom no)\)', blk))
         sch[p['Reference']] = p
 want = {r: p['LCSC'] for r, p in sch.items() if p.get('LCSC') and not p['_skip']}
 
 b = pcbnew.LoadBoard(board)
+refs = [f.GetReference() for f in b.GetFootprints()]
+for r in sorted({r for r in refs if refs.count(r) > 1}):
+    err.append(f'{r}: {refs.count(r)} copies on the board')
 for f in b.GetFootprints():
     r = f.GetReference()
+    # a stale link makes "Update PCB from Schematic" add a second copy (TP1-3 and JP1, 2026-12); parity doesn't check it
+    if r in sch and not f.GetPath().AsString().endswith(sch[r]['_uuid']):
+        err.append(f'{r}: board footprint is not linked to its schematic symbol')
     for x in f.GetFields():
         if re.match(r'lcsc|jlc', x.GetName(), re.I) and re.match(r'^C\d+$', x.GetText()) and r in want and x.GetText() != want[r]:
             err.append(f'{r}: board field "{x.GetName()}" = {x.GetText()}, schematic says {want[r]}')
