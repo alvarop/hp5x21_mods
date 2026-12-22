@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import sys
 import os
+import json
 HERE = os.path.dirname(os.path.abspath(__file__))
+SWAP = json.load(open(os.path.join(HERE, 'swap.json')))   # pin choices made during layout
 exec(open(os.path.join(HERE, 'schfw.py')).read())
 
 R0402 = 'Resistor_SMD:R_0402_1005Metric'
@@ -123,9 +125,7 @@ text('RP2354A (2MB flash in package). Core copied from RPi RP2350A Minimal desig
 GP = {0: 2, 1: 3, 2: 4, 3: 5, 4: 7, 5: 8, 6: 9, 7: 10, 8: 12, 9: 13, 10: 14, 11: 15, 12: 16, 13: 17, 14: 18, 15: 19, 16: 27, 17: 28,
       18: 29, 19: 31, 20: 32, 21: 33, 22: 34, 23: 35, 24: 36, 25: 37, 26: 40, 27: 41, 28: 42, 29: 43}
 gpio_net = {g: None for g in GP}
-gpio_net.update({0: '~{OE}', 1: 'SR_RCLK', 2: 'SR_SCLK', 3: 'SR_SER',        # SPI0 SCK / TX
-                 4: 'HV_EN', 8: 'RTC_SDA', 9: 'RTC_SCL', 10: 'RTC_INT', 15: 'LED',   # I2C0
-                 23: 'WL_ON', 24: 'WL_DATA', 25: 'WL_CS', 29: 'WL_CLK'})        # same radio pins as the Pico 2 W
+gpio_net.update({int(g): n for g, n in SWAP['gpio'].items()})   # SER/SCLK on SPI0 TX/SCK, SDA/SCL on I2C1, radio as on the Pico 2 W
 u1 = {str(GP[g]): n for g, n in gpio_net.items()}
 for p in ('1', '11', '20', '30', '38', '45', '44', '53', '54'):
     u1[p] = '+3V3'
@@ -242,7 +242,7 @@ for t in range(4):
               fields={'Footprint': 'Package_TO_SOT_SMD:SOT-23', 'Datasheet': 'https://www.onsemi.com/pdf/datasheet/mmbta42lt1-d.pdf',
                       'Description': f'300V NPN cathode switch: tube {n} digit {d}', **PHV})
         link((f'V{n}', CPIN[d]), (q, '3')); label(f'T{n}_K{d}', px, PIN[(q, '3')][1], 90)
-        rn, u = f'RN{k // 4 + 1}', k % 4 + 1
+        rn, u = SWAP['rn'][q]
         bx, by = PIN[(q, '1')]
         a, b = str(u), str(9 - u)
         symbol('Device:R_Pack04_Split', rn, '10k', bx, by + 17.78, 0, refpos=(bx + 1.905, by + 16.51), valpos=(bx + 1.905, by + 19.05), unit=u,
@@ -252,8 +252,7 @@ for t in range(4):
 P595 = lcsc('C5947', '74HC595D,118', 'Nexperia')
 for i in range(5):
     x, y, u = 340.36 + 53.34 * i, 254.0, f'U{11 + i}'
-    outs = ['15', '1', '2', '3', '4', '5', '6', '7']
-    nets = {p: f'T{(8 * i + j) // 10 + 1}_D{(8 * i + j) % 10}' for j, p in enumerate(outs)}
+    nets = {pin: n for n, (chip, pin) in SWAP['sr'].items() if chip == u}
     nets.update({'14': 'SR_SER' if i == 0 else f'SR_Q{i}', '9': f'SR_Q{i + 1}' if i < 4 else None, '11': 'SR_SCLK', '12': 'SR_RCLK', '13': '~{OE}', '10': '~', '8': 'GND', '16': '~'})
     place('74xx:74HC595', u, '74HC595D', x, y, 0, nets=nets, refpos=(x - 7.62, y - 13.97), valpos=(x + 2.54, y + 17.78),
           fields={'Footprint': 'Package_SO:SO-16_3.9x9.9mm_P1.27mm' if False else 'Package_SO:SOIC-16_3.9x9.9mm_P1.27mm', 'Datasheet': 'https://assets.nexperia.com/documents/data-sheet/74HC_HCT595.pdf',
