@@ -54,6 +54,8 @@ for ref, c in sorted(comps.items()):
     f.SetPath(pcbnew.KIID_PATH('/' + c['uuid'])); f.SetSheetname('/'); f.SetSheetfile('nixie_clock.kicad_sch')
     f.SetDNP('dnp' in c['flags']); f.SetExcludedFromBOM('exclude_from_bom' in c['flags'])
     f.SetExcludedFromPosFiles('exclude_from_pos_files' in c['flags'])
+    if ref == 'U6':                 # KiCad's footprint names a model file that KiCad does not ship: use the one in kicad6/3d
+        f.Models().clear(); k = pcbnew.FP_3DMODEL(); k.m_Filename = '${ALVAROP_3D_DIR}/MicroCrystal_RV-3032-C7.step'; k.m_Rotation.z = 90; f.Models().push_back(k)
     x, y, a = P[ref]
     b.Add(f)
     if ref[0] == 'V':

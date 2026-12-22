@@ -7744,7 +7744,7 @@
 			(uuid "c047d48b-4fd5-471c-8885-c811bbcdc922")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm.step"
+		(model "${ALVAROP_3D_DIR}/MicroCrystal_RV-3032-C7.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7752,7 +7752,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 90)
 			)
 		)
 	)
@@ -10240,7 +10240,7 @@
 			(uuid "babe341b-f9b5-4eb9-8fc2-f470146c40c9")
 		)
 		(embedded_fonts no)
-		(model "kicad-embed://rpi_rp2350a.step"
+		(model "${ALVAROP_3D_DIR}/RaspberryPi_RP2354A_QFN-60.step"
 			(offset
 				(xyz 0 0 0)
 			)
