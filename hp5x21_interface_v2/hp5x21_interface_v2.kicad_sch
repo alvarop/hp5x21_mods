@@ -20006,7 +20006,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2k"
+		(property "Value" "22k"
 			(at 165.1 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20039,7 +20039,7 @@
 				)
 			)
 		)
-		(property "Description" "USB 5V present LED (~1mA)"
+		(property "Description" "USB 5V present LED (~0.1mA)"
 			(at 162.56 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -20050,7 +20050,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25879"
+		(property "LCSC" "C25768"
 			(at 162.56 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -20061,7 +20061,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF2201TCE"
+		(property "MPN" "0402WGF2202TCE"
 			(at 162.56 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -20735,7 +20735,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 33.02 255.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20779,7 +20779,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C11702"
+		(property "LCSC" "C25744"
 			(at 30.48 254 0)
 			(hide yes)
 			(show_name no)
@@ -20790,7 +20790,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF1001TCE"
+		(property "MPN" "0402WGF1002TCE"
 			(at 30.48 254 0)
 			(hide yes)
 			(show_name no)
@@ -26723,7 +26723,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2k"
+		(property "Value" "22k"
 			(at 177.8 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26756,7 +26756,7 @@
 				)
 			)
 		)
-		(property "Description" "A4J1 5V present LED (ours or the counter), ~1mA"
+		(property "Description" "A4J1 5V present LED (ours or the counter), ~0.1mA"
 			(at 175.26 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -26767,7 +26767,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25879"
+		(property "LCSC" "C25768"
 			(at 175.26 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -26778,7 +26778,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF2201TCE"
+		(property "MPN" "0402WGF2202TCE"
 			(at 175.26 116.84 0)
 			(hide yes)
 			(show_name no)
