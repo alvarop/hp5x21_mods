@@ -1,0 +1,10 @@
+# HP5x21 interface v2: RP2354B (QFN-80, 48 GPIO, 2 MB flash in package).
+# No radio in this build; the RM2 (CYW43) sits on GPIO28-31, see pins.csv.
+set(PICO_NUM_GPIOS 48)
+list(APPEND PICO_BOARD_HEADER_DIRS ${MICROPY_BOARD_DIR})
+set(PICO_BOARD "hp5x21_v2")
+set(PICO_FLASH_SIZE_BYTES 2097152)
+
+if(NOT DEFINED MICROPY_HW_FLASH_STORAGE_BYTES)
+    set(MICROPY_HW_FLASH_STORAGE_BYTES 1048576)  # half of the 2 MB
+endif()

@@ -15,3 +15,5 @@ renders/
 *_old
 *.kicad_prl
 venv/
+!hp5x21_interface_v2/firmware/boards/**/pins.csv
+hp5x21_interface_v2/firmware/build/

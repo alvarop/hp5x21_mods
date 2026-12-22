@@ -1,0 +1,2 @@
+#define MICROPY_HW_BOARD_NAME "HP5x21 interface v2"
+#define PICO_FLASH_SIZE_BYTES (2 * 1024 * 1024)
