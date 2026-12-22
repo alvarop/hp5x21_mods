@@ -97,8 +97,8 @@ def zone(net, layer, pts, name, prio=0, clr=0.25):
     for x, y in pts: o.Append(V(x, y))
     b.Add(z)
 e = 0.5
-zone('GND', pcbnew.In1_Cu, [(e, e), (W - e, e), (W - e, 47.0), (e, 47.0)], 'GND_IN1')            # stops behind the tubes
-zone('+3V3', pcbnew.In2_Cu, [(e, e), (W - e, e), (W - e, 36.3), (e, 36.3)], '3V3_IN2')           # logic only; +170V runs on In2 in front of it
+zone('GND', pcbnew.In1_Cu, [(e, e), (W - e, e), (W - e, 49.0), (e, 49.0)], 'GND_IN1')            # stops behind the tubes
+zone('+3V3', pcbnew.In2_Cu, [(e, e), (W - e, e), (W - e, 38.3), (e, 38.3)], '3V3_IN2')           # logic only; +170V runs on In2 in front of it
 # the radio footprint keeps F, In1 and B clear at the antenna but not In2
 rx, ry, _ = P['U5']
 z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetZoneName('RM2_ANT_IN2'); z.SetLayer(pcbnew.In2_Cu)
