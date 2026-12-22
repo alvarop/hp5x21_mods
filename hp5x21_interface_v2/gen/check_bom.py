@@ -19,13 +19,19 @@ sch = {}
 for blk in re.split(r'\n\t\(symbol\n', open(board[:-3] + 'sch').read())[1:]:
     p = dict(re.findall(r'\n\t\t\(property "([^"]*)" "([^"]*)"', blk))
     if 'Reference' in p and not p['Reference'].startswith('#'):
-        p['_uuid'] = re.search(r'\n\t\t\(uuid "([^"]+)"', blk).group(1)
+        # a multi-unit part (resistor pack) has one symbol per unit; its footprint links to any one of them
+        p['_uuid'] = sch.get(p['Reference'], {}).get('_uuid', ()) + (re.search(r'\n\t\t\(uuid "([^"]+)"', blk).group(1),)
         p['_skip'] = bool(re.search(r'\n\t\t\((dnp yes|in_bom no)\)', blk))
         sch[p['Reference']] = p
 want = {r: p['LCSC'] for r, p in sch.items() if p.get('LCSC') and not p['_skip']}
 
 b = pcbnew.LoadBoard(board)
 refs = [f.GetReference() for f in b.GetFootprints()]
+for r in sorted(set(want) - set(refs)):
+    err.append(f'{r}: in the schematic but not on the board')
+for r, p in sorted(sch.items()):
+    if not p['_skip'] and not p.get('LCSC'):
+        print(f'note: {r} ({p.get("Value")}) has no LCSC number and is not DNP: JLC will not fit it')
 for r in sorted({r for r in refs if refs.count(r) > 1}):
     err.append(f'{r}: {refs.count(r)} copies on the board')
 for f in b.GetFootprints():
