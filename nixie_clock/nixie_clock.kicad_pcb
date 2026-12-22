@@ -36411,6 +36411,28 @@
 			(uuid "e002bac1-7a78-4e4c-a15c-013f8c157932")
 		)
 		(embedded_fonts no)
+		(model "${ALVAROP_3D_DIR}/Nixie_B-5560.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${ALVAROP_3D_DIR}/MillMax_0552-2_x11_Nixie_B-5560.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "alvarop:Nixie_B-5560_HP1970-0025_MillMax0552"
 		(layer "B.Cu")
@@ -36679,6 +36701,28 @@
 			(uuid "2a3bf55b-3881-4fc8-b8ae-c367f2224fe1")
 		)
 		(embedded_fonts no)
+		(model "${ALVAROP_3D_DIR}/Nixie_B-5560.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${ALVAROP_3D_DIR}/MillMax_0552-2_x11_Nixie_B-5560.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "alvarop:Nixie_B-5560_HP1970-0025_MillMax0552"
 		(layer "B.Cu")
@@ -36947,6 +36991,28 @@
 			(uuid "a11780bd-a15e-4268-956f-55123cef3da9")
 		)
 		(embedded_fonts no)
+		(model "${ALVAROP_3D_DIR}/Nixie_B-5560.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${ALVAROP_3D_DIR}/MillMax_0552-2_x11_Nixie_B-5560.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "alvarop:Nixie_B-5560_HP1970-0025_MillMax0552"
 		(layer "B.Cu")
@@ -37215,6 +37281,28 @@
 			(uuid "2212f4cf-bda9-4bed-9d40-282b51f3f9ef")
 		)
 		(embedded_fonts no)
+		(model "${ALVAROP_3D_DIR}/Nixie_B-5560.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${ALVAROP_3D_DIR}/MillMax_0552-2_x11_Nixie_B-5560.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(gr_arc
 		(start 50 53)
