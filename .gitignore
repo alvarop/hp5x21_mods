@@ -17,3 +17,7 @@ renders/
 venv/
 !hp5x21_interface_v2/firmware/boards/**/pins.csv
 hp5x21_interface_v2/firmware/build/
+.history/
+.kicad_cache/
+__pycache__/
+jlcpcb/
