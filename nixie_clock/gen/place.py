@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the nixie clock board (outline, stack-up, placement, planes, silk; no tracks) from the schematic netlist.
 Destroys any routing: routing is redone by the scripts in route/. Usage: place.py netlist out.kicad_pcb"""
-import re, sys, pcbnew
+import os, re, sys, uuid, pcbnew
 from layout import P, FID, OX, OY, W, H, TUBE_X, TUBE_Y
 
 NET, OUT = sys.argv[1:3]
@@ -12,10 +12,16 @@ STD = '/usr/share/kicad/footprints/{}.pretty'
 
 s = open(NET).read()
 comps, nets = {}, {}
+SCH_UUID = uuid.UUID(re.search(r"SCH_UUID = '([^']+)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'schfw.py')).read())[1])
+def link(ref, ids):
+    """Symbol UUID the footprint links to: unit 1 for multi-unit parts (the netlist lists their units in no fixed order)."""
+    if len(ids) == 1: return ids[0]
+    u = str(uuid.uuid5(SCH_UUID, f'{ref}:1')); assert u in ids, (ref, ids)
+    return u
 for m in re.finditer(r'\(comp\s*\(ref "([^"]+)"\)(.*?)\n\t\t\)\n', s, re.S):
     b_ = m.group(2)
     g = lambda pat: (re.search(pat, b_) or [None, ''])[1]
-    comps[m.group(1)] = dict(value=g(r'\(value "([^"]*)"\)'), fp=g(r'\(footprint "([^"]*)"\)'), uuid=g(r'\n\t\t\t\(tstamps "([^"]*)"\)'),
+    comps[m.group(1)] = dict(value=g(r'\(value "([^"]*)"\)'), fp=g(r'\(footprint "([^"]*)"\)'), uuid=link(m.group(1), re.findall(r'"([^"]*)"', g(r'\n\t\t\t\(tstamps ([^)]*)\)'))),
                              desc=g(r'\n\t\t\t\(description "([^"]*)"\)'), ds=g(r'\n\t\t\t\(datasheet "([^"]*)"\)'),
                              props=dict(re.findall(r'\(property\s*\(name "([^"]*)"\)\s*\(value "([^"]*)"\)', b_)),
                              flags=set(re.findall(r'\(property\s*\(name "([^"]*)"\)\s*\)', b_)))
@@ -113,7 +119,7 @@ def text(t, x, y, size=1.0, w=None, layer=pcbnew.F_SilkS, a=0, just=0):
     g.SetTextThickness(MM(w or max(0.15, size * 0.15))); g.SetPosition(V(x, y)); g.SetTextAngleDegrees(a)
     if layer == pcbnew.B_SilkS: g.SetMirrored(True)
     b.Add(g)
-import json, os
+import json
 SILK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'silk.json')
 if os.path.exists(SILK):
     for t in json.load(open(SILK)): text(**{**t, 'layer': getattr(pcbnew, t.get('layer', 'F_SilkS'))})
