@@ -38,6 +38,7 @@ for pin, cap, net in ((1, 'C13', '+3V3'), (11, 'C15', '+3V3'), (30, 'C16', '+3V3
     if pin in (38, 39, 45, 1):
         s = 1 if b[0] > a[0] else -1; e = round(b[0] - s * 0.35, 4); d = abs(b[1] - a[1])
         B.track(net, 0.2, [a, (round(e - s * d, 4), a[1]), (e, b[1]), b])
+    elif pin == 30: e = round(b[0] - 0.29, 4); B.track(net, 0.2, [a, (a[0], round(b[1] - (e - a[0]), 4)), (e, b[1]), b])
     else: stub(net, a, b)
 x20, y20 = P('U1', 20); cx, cy = P('C18', 1); B.track('+3V3', 0.2, [(x20, y20), (x20, round(cy - (x20 - cx), 4)), (cx, cy)])
 x53, y53 = P('U1', 53); x54, _ = P('U1', 54); cx, cy = P('C12', 1)
@@ -55,7 +56,7 @@ px, py = P('U1', 21); xx, xy = P('X1', 1); lx = 46.6
 B.track('/XIN', W, [(px, py), (px, round(15.6 - (px - lx), 4)), (lx, 15.6), (lx, 18.0)]); B.track('/XIN', W, [(xx, xy), P('C3', 1)])
 px, py = P('U1', 22); rx, ry = P('R2', 1); B.track('/XOUT', W, [(px, py), (px, round(ry - (px - rx), 4)), (rx, ry)])
 n = 'Net-(C4-Pad1)'; rx, ry = P('R2', 2); tx, ty = P('X1', 3)
-B.track(n, W, [(rx, ry), (47.0, round(ry + rx - 47.0, 4)), (47.0, round(ty - (tx - 47.0), 4)), (tx, ty)]); B.track(n, W, [(tx, ty), P('C4', 1)])
+B.track(n, W, [(rx, ry), (47.0, round(ry + rx - 47.0, 4)), (47.0, round(ty - 0.22, 4)), (47.22, ty), (tx, ty)]); B.track(n, W, [(tx, ty), P('C4', 1)])
 gx, gy = P('X1', 4); cx, cy = P('C10', 2); B.track('GND', 0.25, [(cx, cy), (cx, round(gy - (cx - gx), 4)), (gx, gy)]); B.via('GND', gx + 1.1, gy); B.track('GND', 0.25, [(gx, gy), (gx + 1.1, gy)])
 gx, gy = P('X1', 2); B.via('GND', gx - 1.1, gy); B.track('GND', 0.25, [(gx, gy), (gx - 1.1, gy)])
 B.save(sys.argv[1])

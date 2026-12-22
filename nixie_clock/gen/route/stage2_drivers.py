@@ -50,6 +50,7 @@ for i, (px, rx, net, n, head) in enumerate(outs):
     if lv and len(lv) == 3:
         xs = round(lv[2] - (3 - k) * STEP * 0.417, 4); d = 4 * STEP * (lv[0] - lv[1]); y2 = round(y + d, 4)
         pts += [(xs, y), (round(xs - d, 4), y2)]; y = y2
+    if y > Y0 - 0.01: c = min(c, 0.25)                 # lane next to the pads: finish the corner before the pad
     pts += [(round(rx - s * c, 4), y), (rx, round(y + c, 4)), (rx, ry)]
     B.track(net, W, pts)
 B.save(sys.argv[1])

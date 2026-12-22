@@ -38,14 +38,15 @@ for t, cx in TUBE_X.items():
     B.track(f'/ANODE{t}', W, [(rx, ry), (rx, 62.4), (rx + a * 1.5, 63.9), (px - a * 1.1, 63.9), (px, 62.8), (px, py)])
 
 T = 0.5                                      # +170V
+TY = 49.5                                    # trunk on In2
 ux, uy = B.pad('U7', 3); bx, by = B.pad('R45', 1); ax, ay = B.pad('R41', 1)
-B.track('+170V', T, [(ux, uy), (1.6, round(uy + ux - 1.6, 4)), (1.6, round(ay - ax + 1.6, 4)), (ax, ay)])
-B.track('+170V', T, [(ux, uy), (ux, round(by - 2 - bx + ux, 4)), (bx, by - 2), (bx, by)])
-TY = 49.5
-for x in (ax, B.pad('R44', 1)[0]):
-    B.track('+170V', T, [(x, ay), (x, TY)]); B.via('+170V', x, TY)
-B.track('+170V', T, [(B.pad('R42', 1)[0], ay), (48.56, ay), (50, TY)]); B.track('+170V', T, [(B.pad('R43', 1)[0], ay), (51.44, ay), (50, TY)])
-B.via('+170V', 50, TY)
-B.track('+170V', T, [(ax, TY), (50, TY), (B.pad('R44', 1)[0], TY)], 'In2')
+fy = 27.4                                    # straight out of the module pad, then split: bleeder / trunk
+B.track('+170V', T, [(ux, uy), (ux, fy), (bx, round(fy + bx - ux, 4)), (bx, by)])
+B.track('+170V', T, [(ux, fy), (1.6, round(fy + ux - 1.6, 4)), (1.6, round(TY - ax + 1.6, 4)), (ax, TY)])
+for r, d in (('R41', 0), ('R42', 0.6), ('R43', -0.6), ('R44', 0)):          # each resistor straight up, to its own via on the trunk
+    x, y = B.pad(r, 1); B.via('+170V', x + d, TY)
+    B.track('+170V', T, [(x, y), (x, TY)] if not d else [(x, y), (x, TY + 0.6), (round(x + d, 4), TY)])
+B.track('+170V', T, [(ax, TY), (B.pad('R44', 1)[0], TY)], 'In2')
 B.track('/HV_BLEED', W, [B.pad('R45', 2), B.pad('R46', 1)])
+x, y = B.pad('R46', 2); B.via('GND', x, y + 1.0); B.track('GND', T, [(x, y), (x, round(y + 1.0, 4))])     # away from the 170 V end
 B.save(sys.argv[1])

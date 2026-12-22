@@ -76,7 +76,7 @@ put('R33', 40.3, 1.3, E_); put('D3', 43.0, 1.3, W_); put('R32', 45.9, 1.3, E_); 
 # RP2354A core, from Raspberry Pi's RP2350A minimal design (regulator corner unchanged)
 P['U1'] = (UX, UY, 0)
 core('C6', 2.0, -4.61); core('C7', 2.0, -5.55); core('L1', 2.0, -7.2); core('C9', 4.2, -5.05, S_); core('R3', 4.2, -6.9, S_)
-core('C12', -2.05, -5.5, N_); core('R7', -1.1, -7.2, S_); core('R8', -0.1, -7.2, S_); core('R6', -3.5, -5.1, N_)
+core('C12', -2.05, -5.5, N_); core('R7', -1.1, -7.2, S_); core('R8', -0.1, -7.2, S_); core('R6', -3.5, -5.35, N_)
 core('C13', -5.36, -3.0, W_); core('C8', -5.36, -0.8, W_); core('C15', -5.36, 1.2, W_)
 core('C17', 5.36, -2.85, E_); core('C11', 5.36, -0.65, E_); core('C14', 5.36, 0.3, E_); core('C16', 3.9, 4.4, E_)
 core('C18', -2.0, 5.18, S_); core('C10', 0.2, 5.26, S_); core('R2', -0.8, 5.55, S_)
@@ -85,11 +85,11 @@ put('J3', 60.6, 18.6, 0); put('R17', 39.78, 16.0, E_)
 
 # radio at the back edge, buttons in front of it
 put('U5', 73.75, 8.4, 0); put('C41', 83.4, 13.35, E_); put('C40', 84.0, 15.0, E_); put('C42', 82.6, 18.0, E_)
-put('R30', 63.6, 13.35, W_); put('R31', 63.6, 14.8, E_)
+put('R30', 63.6, 13.35, W_); put('R31', 63.6, 14.8, W_)
 put('SW2', 69.5, 19.6, 0); put('R4', 73.9, 20.67, E_); put('SW1', 78.6, 19.6, 0)
 
 # clock chip and coin cell (cell slides in from the right edge)
-put('U6', 90.4, 11.6, 0); put('C58', 93.2, 11.6, E_); put('C59', 87.8, 9.6, W_); put('R37', 90.6, 8.6, E_)
+put('U6', 90.4, 11.6, 0); put('C58', 93.2, 11.6, E_); put('C59', 87.8, 9.6, W_); put('R37', 90.26, 8.6, E_)
 put('R35', 86.6, 11.15, E_); put('R36', 90.9, 14.6, E_)
 put('BT1', 94.0, 24.5, 90)
 
