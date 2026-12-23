@@ -356,11 +356,11 @@
 			)
 		)
 	)
-	(footprint "alvarop:Nixie_B-5560_HP1970-0025_MillMax0552"
+	(footprint "alvarop:Nixie_B-5560_HP1970-0025_MillMax0552_Drill1.02mm"
 		(layer "B.Cu")
 		(uuid "e8440c32-6fae-4dca-afeb-ee5db5d94ac7")
 		(at 109 110.5 180)
-		(descr "Nixie tube Burroughs B-5560 / National NL-918 / HP 1970-0025, 11 pins on a 9.40mm (0.370in) circle, 30 deg pitch, one position empty at the back. Each pin in a Mill-Max 0552-2-15-15-21-27-10-0 receptacle (needs 1.02mm minimum; drawn 1.10mm because JLC holes come out +0.13/-0.08mm). Seen from the tube side; pin 6 (anode) is the viewing side. Tube is inverted: digits read upright when the tube hangs below the board.")
+		(descr "Nixie tube Burroughs B-5560 / National NL-918 / HP 1970-0025, 11 pins on a 9.40mm (0.370in) circle, 30 deg pitch, one position empty at the back. Each pin in a Mill-Max 0552-2-15-15-21-27-10-0 receptacle (needs 1.02mm minimum; fit-check variant drawn at that 1.02mm minimum; use the 1.10mm footprint for real boards). Seen from the tube side; pin 6 (anode) is the viewing side. Tube is inverted: digits read upright when the tube hangs below the board.")
 		(tags "nixie tube B-5560 NL-918 1970-0025 SK-116")
 		(property "Reference" "V1"
 			(at 0 8.9 0)

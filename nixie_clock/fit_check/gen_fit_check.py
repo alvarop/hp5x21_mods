@@ -19,13 +19,12 @@ def text(s, x, y, size, layer=pcbnew.F_SilkS):
     t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetPosition(V(x, y)); t.SetLayer(layer); t.SetTextSize(V(size, size)); t.SetTextThickness(M(size * 0.15))
     t.SetMirrored(layer == pcbnew.B_SilkS); b.Add(t)
 
-for i, d in enumerate((1.02, 1.10)):
+FP = 'Nixie_B-5560_HP1970-0025_MillMax0552'
+for i, (d, name) in enumerate(((1.02, FP + '_Drill1.02mm'), (1.10, FP))):
     x, y = X0 + W / 2 + (i - 0.5) * PITCH, Y0 + H - FRONT
-    f = pcbnew.FootprintLoad(LIB, 'Nixie_B-5560_HP1970-0025_MillMax0552')
-    f.SetFPIDAsString('alvarop:Nixie_B-5560_HP1970-0025_MillMax0552'); f.SetReference(f'V{i + 1}'); f.Reference().SetVisible(False); f.Value().SetVisible(False)
+    f = pcbnew.FootprintLoad(LIB, name)
+    f.SetFPIDAsString('alvarop:' + name); f.SetReference(f'V{i + 1}'); f.Reference().SetVisible(False); f.Value().SetVisible(False)
     b.Add(f); f.SetPosition(V(x, y)); f.Flip(V(x, y), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
-    for p in f.Pads():
-        p.SetDrillSize(V(d, d))
     text(f'{d:.2f}', x, y, 1.5); text(f'{d:.2f}', x, y, 1.5, pcbnew.B_SilkS)
 text('${TITLE} v${REVISION}', X0 + W / 2, Y0 + 1.5, 1.2)
 text('FRONT', X0 + W / 2, Y0 + H - 1.4, 1.0)
